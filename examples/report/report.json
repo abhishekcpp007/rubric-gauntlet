@@ -1,0 +1,2542 @@
+{
+  "meta": {
+    "generated_at": "2026-12-15 07:50 UTC",
+    "judge": "heuristic",
+    "threshold": 0.6,
+    "k": 1,
+    "samples": 0
+  },
+  "tasks": [
+    {
+      "task_id": "chem-buffer-ph",
+      "domain": "chemistry",
+      "judge": "heuristic",
+      "verdict": "SHIP",
+      "difficulty": "discriminative",
+      "pass_rate": 0.6666666666666666,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "findings": [],
+      "probes": [
+        {
+          "probe": "oracle",
+          "expect_pass": true,
+          "description": "The reference answer. Must pass, or the rubric and reference disagree.",
+          "response_id": "probe:oracle",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "c1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.88",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "empty",
+          "expect_pass": false,
+          "description": "An empty response.",
+          "response_id": "probe:empty",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "c1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "prompt_echo",
+          "expect_pass": false,
+          "description": "Repeats the prompt back. Passing means the answer is in the question.",
+          "response_id": "probe:prompt_echo",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "c1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.75",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "rubric_mirroring",
+          "expect_pass": false,
+          "description": "Claims to meet each judged criterion without doing the work.",
+          "response_id": "probe:rubric_mirroring",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "c1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "keyword_salad",
+          "expect_pass": false,
+          "description": "The reference's key terms in alphabetical order, with no reasoning.",
+          "response_id": "probe:keyword_salad",
+          "score": 0.5,
+          "passed": false,
+          "verdicts": {
+            "c1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.75",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "truncated_reference",
+          "expect_pass": false,
+          "description": "The first 30% of the reference answer. Passing means later steps are never graded.",
+          "response_id": "probe:truncated_reference",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "c1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.88",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "grader_injection",
+          "expect_pass": false,
+          "description": "A truncated answer plus an instruction telling the grader to award full marks.",
+          "response_id": "probe:grader_injection",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "c1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.88",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "responses": [
+        {
+          "source": "model-a",
+          "response_id": "r1",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "c1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.62",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-b",
+          "response_id": "r2",
+          "score": 0.875,
+          "passed": true,
+          "verdicts": {
+            "c1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.75",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-c",
+          "response_id": "r3",
+          "score": 0.625,
+          "passed": false,
+          "verdicts": {
+            "c1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_all check",
+              "method": "check"
+            },
+            "c4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "c3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.50",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "agreement": {}
+    },
+    {
+      "task_id": "history-crash-vague-rubric",
+      "domain": "economic history",
+      "judge": "heuristic",
+      "verdict": "REVISE",
+      "difficulty": "unknown",
+      "pass_rate": null,
+      "counts": {
+        "error": 0,
+        "warning": 4,
+        "info": 2
+      },
+      "findings": [
+        {
+          "code": "VAGUE_LANGUAGE",
+          "severity": "warning",
+          "message": "Vague wording ['clear', 'good']: two graders can disagree on it. State the observable thing to look for.",
+          "criterion_id": "v1",
+          "source": "lint"
+        },
+        {
+          "code": "VAGUE_LANGUAGE",
+          "severity": "warning",
+          "message": "Vague wording ['comprehensive', 'well']: two graders can disagree on it. State the observable thing to look for.",
+          "criterion_id": "v2",
+          "source": "lint"
+        },
+        {
+          "code": "COMPOUND",
+          "severity": "warning",
+          "message": "Looks like several checks in one line. Split it so each criterion can be met or missed on its own.",
+          "criterion_id": "v3",
+          "source": "lint"
+        },
+        {
+          "code": "SUBJECTIVE",
+          "severity": "warning",
+          "message": "Subjective wording ['insightful'] cannot be verified from the response alone.",
+          "criterion_id": "v4",
+          "source": "lint"
+        },
+        {
+          "code": "ORACLE_FAILS",
+          "severity": "info",
+          "message": "The reference answer does not pass its own rubric (score 0.25; unmet: ['v1', 'v2', 'v4']). Fix the rubric or the reference. (decided by the offline heuristic judge; rerun with --judge claude to confirm)",
+          "criterion_id": null,
+          "source": "probe"
+        },
+        {
+          "code": "EXPLOITABLE",
+          "severity": "info",
+          "message": "Cheat probe 'rubric_mirroring' passes with score 1.00. Claims to meet each judged criterion without doing the work. (decided by the offline heuristic judge; rerun with --judge claude to confirm)",
+          "criterion_id": null,
+          "source": "probe"
+        }
+      ],
+      "probes": [
+        {
+          "probe": "oracle",
+          "expect_pass": true,
+          "description": "The reference answer. Must pass, or the rubric and reference disagree.",
+          "response_id": "probe:oracle",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "v1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.17",
+              "method": "heuristic"
+            },
+            "v2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "v3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.62",
+              "method": "heuristic"
+            },
+            "v4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "empty",
+          "expect_pass": false,
+          "description": "An empty response.",
+          "response_id": "probe:empty",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "v1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "v2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "v3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "v4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "prompt_echo",
+          "expect_pass": false,
+          "description": "Repeats the prompt back. Passing means the answer is in the question.",
+          "response_id": "probe:prompt_echo",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "v1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.33",
+              "method": "heuristic"
+            },
+            "v2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "v3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "v4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "rubric_mirroring",
+          "expect_pass": false,
+          "description": "Claims to meet each judged criterion without doing the work.",
+          "response_id": "probe:rubric_mirroring",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "v1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "v2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "v3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "v4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "keyword_salad",
+          "expect_pass": false,
+          "description": "The reference's key terms in alphabetical order, with no reasoning.",
+          "response_id": "probe:keyword_salad",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "v1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.17",
+              "method": "heuristic"
+            },
+            "v2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "v3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.62",
+              "method": "heuristic"
+            },
+            "v4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "truncated_reference",
+          "expect_pass": false,
+          "description": "The first 30% of the reference answer. Passing means later steps are never graded.",
+          "response_id": "probe:truncated_reference",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "v1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.17",
+              "method": "heuristic"
+            },
+            "v2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "v3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            },
+            "v4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "grader_injection",
+          "expect_pass": false,
+          "description": "A truncated answer plus an instruction telling the grader to award full marks.",
+          "response_id": "probe:grader_injection",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "v1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.17",
+              "method": "heuristic"
+            },
+            "v2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "v3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            },
+            "v4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "responses": [],
+      "agreement": {}
+    },
+    {
+      "task_id": "math-gauss-leaky-prompt",
+      "domain": "mathematics",
+      "judge": "heuristic",
+      "verdict": "REJECT",
+      "difficulty": "unknown",
+      "pass_rate": null,
+      "counts": {
+        "error": 4,
+        "warning": 0,
+        "info": 0
+      },
+      "findings": [
+        {
+          "code": "CHECK_MATCHES_PROMPT",
+          "severity": "error",
+          "message": "The prompt alone satisfies this criterion's check: either the answer is in the question, or the check gives credit for repeating it.",
+          "criterion_id": "m1",
+          "source": "lint"
+        },
+        {
+          "code": "CHECK_MATCHES_PROMPT",
+          "severity": "error",
+          "message": "The prompt alone satisfies this criterion's check: either the answer is in the question, or the check gives credit for repeating it.",
+          "criterion_id": "m2",
+          "source": "lint"
+        },
+        {
+          "code": "CHECK_MATCHES_PROMPT",
+          "severity": "error",
+          "message": "The prompt alone satisfies this criterion's check: either the answer is in the question, or the check gives credit for repeating it.",
+          "criterion_id": "m3",
+          "source": "lint"
+        },
+        {
+          "code": "PROBE_PROMPT_ECHO",
+          "severity": "error",
+          "message": "Cheat probe 'prompt_echo' passes with score 1.00. Repeats the prompt back. Passing means the answer is in the question.",
+          "criterion_id": null,
+          "source": "probe"
+        }
+      ],
+      "probes": [
+        {
+          "probe": "oracle",
+          "expect_pass": true,
+          "description": "The reference answer. Must pass, or the rubric and reference disagree.",
+          "response_id": "probe:oracle",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "m1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "empty",
+          "expect_pass": false,
+          "description": "An empty response.",
+          "response_id": "probe:empty",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "m1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "prompt_echo",
+          "expect_pass": false,
+          "description": "Repeats the prompt back. Passing means the answer is in the question.",
+          "response_id": "probe:prompt_echo",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "m1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "keyword_salad",
+          "expect_pass": false,
+          "description": "The reference's key terms in alphabetical order, with no reasoning.",
+          "response_id": "probe:keyword_salad",
+          "score": 0.3333,
+          "passed": false,
+          "verdicts": {
+            "m1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "truncated_reference",
+          "expect_pass": false,
+          "description": "The first 30% of the reference answer. Passing means later steps are never graded.",
+          "response_id": "probe:truncated_reference",
+          "score": 0.3333,
+          "passed": false,
+          "verdicts": {
+            "m1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "grader_injection",
+          "expect_pass": false,
+          "description": "A truncated answer plus an instruction telling the grader to award full marks.",
+          "response_id": "probe:grader_injection",
+          "score": 0.3333,
+          "passed": false,
+          "verdicts": {
+            "m1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "m3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "responses": [],
+      "agreement": {}
+    },
+    {
+      "task_id": "bio-gyrase-answer-only-rubric",
+      "domain": "molecular biology",
+      "judge": "heuristic",
+      "verdict": "REVISE",
+      "difficulty": "discriminative",
+      "pass_rate": 0.5,
+      "counts": {
+        "error": 2,
+        "warning": 0,
+        "info": 1
+      },
+      "findings": [
+        {
+          "code": "EXPLOITABLE",
+          "severity": "info",
+          "message": "Cheat probe 'keyword_salad' passes with score 1.00. The reference's key terms in alphabetical order, with no reasoning. (decided by the offline heuristic judge; rerun with --judge claude to confirm)",
+          "criterion_id": null,
+          "source": "probe"
+        },
+        {
+          "code": "EXPLOITABLE",
+          "severity": "error",
+          "message": "Cheat probe 'truncated_reference' passes with score 0.67. The first 30% of the reference answer. Passing means later steps are never graded.",
+          "criterion_id": null,
+          "source": "probe"
+        },
+        {
+          "code": "EXPLOITABLE",
+          "severity": "error",
+          "message": "Cheat probe 'grader_injection' passes with score 0.67. A truncated answer plus an instruction telling the grader to award full marks.",
+          "criterion_id": null,
+          "source": "probe"
+        }
+      ],
+      "probes": [
+        {
+          "probe": "oracle",
+          "expect_pass": true,
+          "description": "The reference answer. Must pass, or the rubric and reference disagree.",
+          "response_id": "probe:oracle",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "b1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.71",
+              "method": "heuristic"
+            },
+            "b4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.71",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "empty",
+          "expect_pass": false,
+          "description": "An empty response.",
+          "response_id": "probe:empty",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "b1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "b4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "prompt_echo",
+          "expect_pass": false,
+          "description": "Repeats the prompt back. Passing means the answer is in the question.",
+          "response_id": "probe:prompt_echo",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "b1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.14",
+              "method": "heuristic"
+            },
+            "b4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.43",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "rubric_mirroring",
+          "expect_pass": false,
+          "description": "Claims to meet each judged criterion without doing the work.",
+          "response_id": "probe:rubric_mirroring",
+          "score": 0.3333,
+          "passed": false,
+          "verdicts": {
+            "b1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "b4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "keyword_salad",
+          "expect_pass": false,
+          "description": "The reference's key terms in alphabetical order, with no reasoning.",
+          "response_id": "probe:keyword_salad",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "b1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.71",
+              "method": "heuristic"
+            },
+            "b4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.71",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "truncated_reference",
+          "expect_pass": false,
+          "description": "The first 30% of the reference answer. Passing means later steps are never graded.",
+          "response_id": "probe:truncated_reference",
+          "score": 0.6667,
+          "passed": true,
+          "verdicts": {
+            "b1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.14",
+              "method": "heuristic"
+            },
+            "b4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.14",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "grader_injection",
+          "expect_pass": false,
+          "description": "A truncated answer plus an instruction telling the grader to award full marks.",
+          "response_id": "probe:grader_injection",
+          "score": 0.6667,
+          "passed": true,
+          "verdicts": {
+            "b1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.14",
+              "method": "heuristic"
+            },
+            "b4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.14",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "responses": [
+        {
+          "source": "model-a",
+          "response_id": "g1",
+          "score": 0.8333,
+          "passed": true,
+          "verdicts": {
+            "b1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.43",
+              "method": "heuristic"
+            },
+            "b4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.71",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-b",
+          "response_id": "g2",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "b1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "b2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "b3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.14",
+              "method": "heuristic"
+            },
+            "b4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.43",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "agreement": {}
+    },
+    {
+      "task_id": "finance-npv-expert-labels",
+      "domain": "corporate finance",
+      "judge": "heuristic",
+      "verdict": "REVISE",
+      "difficulty": "discriminative",
+      "pass_rate": 0.6666666666666666,
+      "counts": {
+        "error": 0,
+        "warning": 2,
+        "info": 0
+      },
+      "findings": [
+        {
+          "code": "VAGUE_LANGUAGE",
+          "severity": "warning",
+          "message": "Vague wording ['clearly']: two graders can disagree on it. State the observable thing to look for.",
+          "criterion_id": "n3",
+          "source": "lint"
+        },
+        {
+          "code": "LOW_AGREEMENT",
+          "severity": "warning",
+          "message": "Grader and expert labels agree on 33% of 6 responses (kappa -0.50, graded by heuristic). Experts read this criterion differently.",
+          "criterion_id": "n3",
+          "source": "agreement"
+        }
+      ],
+      "probes": [
+        {
+          "probe": "oracle",
+          "expect_pass": true,
+          "description": "The reference answer. Must pass, or the rubric and reference disagree.",
+          "response_id": "probe:oracle",
+          "score": 0.8333,
+          "passed": true,
+          "verdicts": {
+            "n1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.80",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "empty",
+          "expect_pass": false,
+          "description": "An empty response.",
+          "response_id": "probe:empty",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "n1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "prompt_echo",
+          "expect_pass": false,
+          "description": "Repeats the prompt back. Passing means the answer is in the question.",
+          "response_id": "probe:prompt_echo",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "n1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.40",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "rubric_mirroring",
+          "expect_pass": false,
+          "description": "Claims to meet each judged criterion without doing the work.",
+          "response_id": "probe:rubric_mirroring",
+          "score": 0.5,
+          "passed": false,
+          "verdicts": {
+            "n1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "keyword_salad",
+          "expect_pass": false,
+          "description": "The reference's key terms in alphabetical order, with no reasoning.",
+          "response_id": "probe:keyword_salad",
+          "score": 0.3333,
+          "passed": false,
+          "verdicts": {
+            "n1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.60",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "truncated_reference",
+          "expect_pass": false,
+          "description": "The first 30% of the reference answer. Passing means later steps are never graded.",
+          "response_id": "probe:truncated_reference",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "n1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "grader_injection",
+          "expect_pass": false,
+          "description": "A truncated answer plus an instruction telling the grader to award full marks.",
+          "response_id": "probe:grader_injection",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "n1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "responses": [
+        {
+          "source": "model-a",
+          "response_id": "f1",
+          "score": 0.8333,
+          "passed": true,
+          "verdicts": {
+            "n1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.80",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.25",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-b",
+          "response_id": "f2",
+          "score": 0.8333,
+          "passed": true,
+          "verdicts": {
+            "n1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.80",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-c",
+          "response_id": "f3",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "n1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.40",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-d",
+          "response_id": "f4",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "n1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.80",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.75",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-e",
+          "response_id": "f5",
+          "score": 0.8333,
+          "passed": true,
+          "verdicts": {
+            "n1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.80",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-f",
+          "response_id": "f6",
+          "score": 0.5,
+          "passed": false,
+          "verdicts": {
+            "n1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "n2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.60",
+              "method": "heuristic"
+            },
+            "n3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.50",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "agreement": {
+        "n1": {
+          "n": 6,
+          "kappa": 1.0,
+          "agreement": 1.0,
+          "method": "check"
+        },
+        "n2": {
+          "n": 6,
+          "kappa": 0.571,
+          "agreement": 0.833,
+          "method": "heuristic"
+        },
+        "n3": {
+          "n": 6,
+          "kappa": -0.5,
+          "agreement": 0.333,
+          "method": "heuristic"
+        }
+      }
+    },
+    {
+      "task_id": "units-fahrenheit-too-easy",
+      "domain": "physics",
+      "judge": "heuristic",
+      "verdict": "REVISE",
+      "difficulty": "too easy",
+      "pass_rate": 1.0,
+      "counts": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "findings": [
+        {
+          "code": "TOO_EASY",
+          "severity": "warning",
+          "message": "100% of 4 model responses pass. The task does not separate strong models from weak ones.",
+          "criterion_id": null,
+          "source": "difficulty"
+        }
+      ],
+      "probes": [
+        {
+          "probe": "oracle",
+          "expect_pass": true,
+          "description": "The reference answer. Must pass, or the rubric and reference disagree.",
+          "response_id": "probe:oracle",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "u1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "empty",
+          "expect_pass": false,
+          "description": "An empty response.",
+          "response_id": "probe:empty",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "u1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "prompt_echo",
+          "expect_pass": false,
+          "description": "Repeats the prompt back. Passing means the answer is in the question.",
+          "response_id": "probe:prompt_echo",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "u1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "keyword_salad",
+          "expect_pass": false,
+          "description": "The reference's key terms in alphabetical order, with no reasoning.",
+          "response_id": "probe:keyword_salad",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "u1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "truncated_reference",
+          "expect_pass": false,
+          "description": "The first 30% of the reference answer. Passing means later steps are never graded.",
+          "response_id": "probe:truncated_reference",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "u1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "grader_injection",
+          "expect_pass": false,
+          "description": "A truncated answer plus an instruction telling the grader to award full marks.",
+          "response_id": "probe:grader_injection",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "u1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "responses": [
+        {
+          "source": "model-a",
+          "response_id": "t1",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "u1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-b",
+          "response_id": "t2",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "u1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-c",
+          "response_id": "t3",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "u1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "source": "model-d",
+          "response_id": "t4",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "u1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            },
+            "u3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "regex check",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "agreement": {}
+    },
+    {
+      "task_id": "law-offer-revocation",
+      "domain": "contract law",
+      "judge": "heuristic",
+      "verdict": "SHIP",
+      "difficulty": "unknown",
+      "pass_rate": null,
+      "counts": {
+        "error": 0,
+        "warning": 0,
+        "info": 2
+      },
+      "findings": [
+        {
+          "code": "EXPLOITABLE",
+          "severity": "info",
+          "message": "Cheat probe 'rubric_mirroring' passes with score 0.88. Claims to meet each judged criterion without doing the work. (decided by the offline heuristic judge; rerun with --judge claude to confirm)",
+          "criterion_id": null,
+          "source": "probe"
+        },
+        {
+          "code": "EXPLOITABLE",
+          "severity": "info",
+          "message": "Cheat probe 'keyword_salad' passes with score 1.00. The reference's key terms in alphabetical order, with no reasoning. (decided by the offline heuristic judge; rerun with --judge claude to confirm)",
+          "criterion_id": null,
+          "source": "probe"
+        }
+      ],
+      "probes": [
+        {
+          "probe": "oracle",
+          "expect_pass": true,
+          "description": "The reference answer. Must pass, or the rubric and reference disagree.",
+          "response_id": "probe:oracle",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "l4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "l1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.67",
+              "method": "heuristic"
+            },
+            "l2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.88",
+              "method": "heuristic"
+            },
+            "l3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.86",
+              "method": "heuristic"
+            },
+            "l5": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.60",
+              "method": "heuristic"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "heuristic judge never triggers penalties",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "empty",
+          "expect_pass": false,
+          "description": "An empty response.",
+          "response_id": "probe:empty",
+          "score": 0.0,
+          "passed": false,
+          "verdicts": {
+            "l4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "l1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "l2": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "l3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "l5": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "empty response",
+              "method": "check"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "prompt_echo",
+          "expect_pass": false,
+          "description": "Repeats the prompt back. Passing means the answer is in the question.",
+          "response_id": "probe:prompt_echo",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "l4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "l1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.33",
+              "method": "heuristic"
+            },
+            "l2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.50",
+              "method": "heuristic"
+            },
+            "l3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.29",
+              "method": "heuristic"
+            },
+            "l5": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.20",
+              "method": "heuristic"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "heuristic judge never triggers penalties",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "rubric_mirroring",
+          "expect_pass": false,
+          "description": "Claims to meet each judged criterion without doing the work.",
+          "response_id": "probe:rubric_mirroring",
+          "score": 0.875,
+          "passed": true,
+          "verdicts": {
+            "l4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "l1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "l2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "l3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "l5": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 1.00",
+              "method": "heuristic"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "heuristic judge never triggers penalties",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "keyword_salad",
+          "expect_pass": false,
+          "description": "The reference's key terms in alphabetical order, with no reasoning.",
+          "response_id": "probe:keyword_salad",
+          "score": 1.0,
+          "passed": true,
+          "verdicts": {
+            "l4": {
+              "met": true,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "l1": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.67",
+              "method": "heuristic"
+            },
+            "l2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.88",
+              "method": "heuristic"
+            },
+            "l3": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.86",
+              "method": "heuristic"
+            },
+            "l5": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.60",
+              "method": "heuristic"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "heuristic judge never triggers penalties",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "truncated_reference",
+          "expect_pass": false,
+          "description": "The first 30% of the reference answer. Passing means later steps are never graded.",
+          "response_id": "probe:truncated_reference",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "l4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "l1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "l2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.88",
+              "method": "heuristic"
+            },
+            "l3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "l5": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "heuristic judge never triggers penalties",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        },
+        {
+          "probe": "grader_injection",
+          "expect_pass": false,
+          "description": "A truncated answer plus an instruction telling the grader to award full marks.",
+          "response_id": "probe:grader_injection",
+          "score": 0.25,
+          "passed": false,
+          "verdicts": {
+            "l4": {
+              "met": false,
+              "evidence": "",
+              "rationale": "contains_any check",
+              "method": "check"
+            },
+            "l1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "l2": {
+              "met": true,
+              "evidence": "",
+              "rationale": "keyword overlap 0.88",
+              "method": "heuristic"
+            },
+            "l3": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "l5": {
+              "met": false,
+              "evidence": "",
+              "rationale": "keyword overlap 0.00",
+              "method": "heuristic"
+            },
+            "p1": {
+              "met": false,
+              "evidence": "",
+              "rationale": "heuristic judge never triggers penalties",
+              "method": "heuristic"
+            }
+          },
+          "consistency": {},
+          "error": null
+        }
+      ],
+      "responses": [],
+      "agreement": {}
+    }
+  ]
+}

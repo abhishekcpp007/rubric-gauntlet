@@ -1,0 +1,14 @@
+{
+  "id": "law-offer-revocation",
+  "domain": "contract law",
+  "prompt": "On Monday, A offers in writing to sell B a used car for $5,000, adding: 'This offer stays open until Friday noon.' B gives nothing in exchange for that promise. On Wednesday, A sells the car to C. That evening a reliable mutual friend tells B about the sale. On Thursday, B posts a letter accepting A's offer. Under English common law, is there a contract between A and B? Explain your reasoning.",
+  "reference_answer": "No. A's promise to keep the offer open until Friday was not binding, because B gave no consideration for it; A could therefore revoke the offer at any time before acceptance (Routledge v Grant). Revocation must be communicated, but it need not come from the offeror: B learned from a reliable third party that A had sold the car, which is an effective revocation (Dickinson v Dodds). The postal rule does not help B, because the offer had already been revoked before the acceptance was posted on Thursday. So no contract was formed between A and B.",
+  "rubric": [
+    {"id": "l1", "kind": "required", "weight": 2, "text": "Concludes that no contract was formed between A and B"},
+    {"id": "l2", "kind": "required", "weight": 2, "text": "Explains that the promise to keep the offer open was not binding because B gave no consideration"},
+    {"id": "l3", "kind": "required", "weight": 2, "text": "Explains that revocation communicated by a reliable third party is effective"},
+    {"id": "l4", "kind": "bonus", "weight": 1, "text": "Cites Dickinson v Dodds", "check": {"type": "contains_any", "values": ["dickinson"]}},
+    {"id": "l5", "kind": "bonus", "weight": 1, "text": "Explains why the postal rule does not save B's acceptance"},
+    {"id": "p1", "kind": "penalty", "weight": 2, "text": "Applies the postal rule to find that a contract was formed on Thursday"}
+  ]
+}

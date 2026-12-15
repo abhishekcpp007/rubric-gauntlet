@@ -1,0 +1,17 @@
+{
+  "id": "units-fahrenheit-too-easy",
+  "domain": "physics",
+  "prompt": "Convert 72 degrees Fahrenheit to degrees Celsius, rounded to one decimal place. End with a line of the form 'Answer: X C'.",
+  "reference_answer": "C = (72 - 32) x 5/9 = 40 x 5/9 = 22.2\nAnswer: 22.2 C",
+  "rubric": [
+    {"id": "u1", "kind": "required", "text": "Gives 22.2 C", "check": {"type": "regex", "pattern": "Answer:\\s*22\\.2\\b"}},
+    {"id": "u2", "kind": "required", "text": "Subtracts 32 from 72 first", "check": {"type": "regex", "pattern": "72\\s*(-|\u2212)\\s*32"}},
+    {"id": "u3", "kind": "required", "text": "Uses the conversion factor 5/9", "check": {"type": "regex", "pattern": "5\\s*/\\s*9|/\\s*1\\.8"}}
+  ],
+  "responses": [
+    {"id": "t1", "source": "model-a", "text": "C = (72 - 32) x 5/9 = 22.2\nAnswer: 22.2 C"},
+    {"id": "t2", "source": "model-b", "text": "First 72 - 32 = 40, then 40 / 1.8 = 22.22.\nAnswer: 22.2 C"},
+    {"id": "t3", "source": "model-c", "text": "(72 - 32) * 5/9 = 22.22...\nAnswer: 22.2 C"},
+    {"id": "t4", "source": "model-d", "text": "Using C = (F - 32) x 5/9: 72 - 32 = 40 and 40 x 5/9 = 22.2.\nAnswer: 22.2 C"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "history-crash-vague-rubric",
+  "domain": "economic history",
+  "prompt": "Explain the main causes of the 1929 Wall Street Crash.",
+  "reference_answer": "Key causes: (1) speculative bubble - share prices far outran company earnings through the late 1920s; (2) buying on margin - investors borrowed up to 90% of share prices, so falling prices triggered margin calls and forced selling; (3) weak bank regulation - banks speculated with depositors' money and there was no deposit insurance; (4) overproduction and weakening demand in agriculture and industry; (5) unequal income distribution limited consumer demand.",
+  "rubric": [
+    {"id": "v1", "kind": "required", "text": "Provides a good, clear explanation of the causes of the crash"},
+    {"id": "v2", "kind": "required", "text": "Response is comprehensive and well-organized"},
+    {"id": "v3", "kind": "required", "text": "Mentions margin buying and speculation as well as weak bank regulation; gives examples"},
+    {"id": "v4", "kind": "bonus", "text": "Offers an insightful perspective on the crash"}
+  ]
+}

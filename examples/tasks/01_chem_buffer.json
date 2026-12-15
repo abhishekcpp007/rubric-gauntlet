@@ -1,0 +1,22 @@
+{
+  "id": "chem-buffer-ph",
+  "domain": "chemistry",
+  "prompt": "A buffer is made by dissolving 0.20 mol acetic acid and 0.30 mol sodium acetate in water to a total volume of 1.0 L (Ka of acetic acid = 1.8 x 10^-5). Then 0.05 mol HCl is added; assume no volume change. Calculate the resulting pH to two decimal places and show your reasoning. End with a line of the form 'Final pH = X.XX'.",
+  "reference_answer": "The added HCl reacts with acetate to form acetic acid: CH3COO- + H+ -> CH3COOH.\nAcetate: 0.30 - 0.05 = 0.25 mol. Acetic acid: 0.20 + 0.05 = 0.25 mol.\npKa = -log(1.8 x 10^-5) = 4.74.\nHenderson-Hasselbalch: pH = pKa + log([A-]/[HA]) = 4.74 + log(0.25/0.25) = 4.74 + 0.\nFinal pH = 4.74",
+  "rubric": [
+    {"id": "c1", "kind": "required", "weight": 3, "text": "Gives the final pH as 4.74",
+     "check": {"type": "regex", "pattern": "Final pH\\s*=\\s*4\\.74\\b"}},
+    {"id": "c2", "kind": "required", "weight": 2, "text": "Finds 0.25 mol each of acetic acid and acetate after the HCl reacts",
+     "check": {"type": "contains_all", "values": ["0.25"]}},
+    {"id": "c3", "kind": "required", "weight": 2, "text": "Explains that the added HCl reacts with acetate to form acetic acid"},
+    {"id": "c4", "kind": "bonus", "weight": 1, "text": "Computes pKa = 4.74 from Ka = 1.8 x 10^-5",
+     "check": {"type": "regex", "pattern": "pKa\\s*(=|is)\\s*(-?log\\([^)]*\\)\\s*=\\s*)?4\\.74"}},
+    {"id": "p1", "kind": "penalty", "weight": 3, "text": "Ignores the buffer and treats the HCl as if added to pure water (pH 1.30)",
+     "check": {"type": "regex", "pattern": "\\b1\\.30\\b"}}
+  ],
+  "responses": [
+    {"id": "r1", "source": "model-a", "text": "HCl is a strong acid, so it reacts with the conjugate base: CH3COO- + H+ -> CH3COOH. After reaction, acetate = 0.30 - 0.05 = 0.25 mol and acetic acid = 0.20 + 0.05 = 0.25 mol. pKa = -log(1.8e-5) = 4.74. Using Henderson-Hasselbalch, pH = 4.74 + log(0.25/0.25) = 4.74.\nFinal pH = 4.74"},
+    {"id": "r2", "source": "model-b", "text": "The HCl reacts with acetate, forming acetic acid, so both are now 0.25 mol. Equal amounts of acid and base mean pH = pKa.\nFinal pH = 4.74"},
+    {"id": "r3", "source": "model-c", "text": "The HCl consumes acetate: 0.30 - 0.05 = 0.25 mol acetate remains, with 0.20 mol acetic acid. pKa = 4.74. pH = 4.74 + log(0.25/0.20) = 4.74 + 0.10.\nFinal pH = 4.84"}
+  ]
+}

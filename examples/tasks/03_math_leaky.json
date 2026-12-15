@@ -1,0 +1,35 @@
+{
+  "id": "math-gauss-leaky-prompt",
+  "domain": "mathematics",
+  "prompt": "Gauss noticed that pairing 1 with 100, 2 with 99 and so on gives pairs that each sum to 101, and that there are 50 pairs, so the total is 5050. Using his pairing method, find the sum of the first 100 positive integers. Explain each step and state the sum.",
+  "reference_answer": "Pair the first and last terms: 1 + 100 = 101, 2 + 99 = 101, and so on up to 50 + 51 = 101. Each pair sums to 101 and there are 50 pairs, so the sum is 50 x 101 = 5050.",
+  "rubric": [
+    {
+      "id": "m1",
+      "kind": "required",
+      "text": "States that the sum is 5050",
+      "check": {
+        "type": "regex",
+        "pattern": "\\b5050\\b"
+      }
+    },
+    {
+      "id": "m2",
+      "kind": "required",
+      "text": "Notes that each pair sums to 101",
+      "check": {
+        "type": "regex",
+        "pattern": "\\b101\\b"
+      }
+    },
+    {
+      "id": "m3",
+      "kind": "required",
+      "text": "Counts 50 pairs",
+      "check": {
+        "type": "regex",
+        "pattern": "\\b50 pairs\\b"
+      }
+    }
+  ]
+}

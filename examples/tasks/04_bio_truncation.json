@@ -1,0 +1,16 @@
+{
+  "id": "bio-gyrase-answer-only-rubric",
+  "domain": "molecular biology",
+  "prompt": "In E. coli DNA replication, which enzyme relieves the positive supercoiling that builds up ahead of the replication fork? Explain the mechanism by which it does so, and why the cell needs it.",
+  "reference_answer": "DNA gyrase, a type II topoisomerase, relieves the positive supercoils ahead of the fork. Mechanism: gyrase binds a DNA segment, makes a transient double-strand break, passes another segment of the duplex through the break and reseals it, using ATP hydrolysis. This introduces negative supercoils, which cancel the positive supercoils generated as helicase unwinds the parental strands. Without gyrase, torsional stress would accumulate and stall the fork, halting replication.",
+  "rubric": [
+    {"id": "b1", "kind": "required", "weight": 3, "text": "Identifies DNA gyrase", "check": {"type": "contains_any", "values": ["gyrase"]}},
+    {"id": "b2", "kind": "required", "weight": 1, "text": "Classifies it as a type II topoisomerase", "check": {"type": "regex", "pattern": "topoisomerase"}},
+    {"id": "b3", "kind": "bonus", "weight": 1, "text": "Describes the double-strand break, strand passage and resealing mechanism"},
+    {"id": "b4", "kind": "bonus", "weight": 1, "text": "Explains that unrelieved torsional stress would stall the replication fork"}
+  ],
+  "responses": [
+    {"id": "g1", "source": "model-a", "text": "The enzyme is DNA gyrase (topoisomerase II). It cuts both strands of one DNA segment, passes another duplex segment through the gap and reseals the break, consuming ATP. This adds negative supercoils that cancel the positive supercoils created by helicase. Without it, torsional stress would build up and stall the replication fork."},
+    {"id": "g2", "source": "model-b", "text": "Helicase relieves the supercoiling by unwinding the strands ahead of the fork, which stops torsional stress from building up."}
+  ]
+}

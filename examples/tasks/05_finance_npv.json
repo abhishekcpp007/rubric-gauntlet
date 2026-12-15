@@ -1,0 +1,30 @@
+{
+  "id": "finance-npv-expert-labels",
+  "domain": "corporate finance",
+  "prompt": "A project costs $1,000 today and returns $400 at the end of each of the next 3 years. The discount rate is 10%. Compute the NPV to the nearest cent and say whether the firm should accept the project. End with a line of the form 'NPV = $X'.",
+  "reference_answer": "Discount each cash flow: 400/1.10 = 363.64; 400/1.10^2 = 330.58; 400/1.10^3 = 300.53. Present value of the inflows = 994.74. NPV = 994.74 - 1,000 = -5.26. Because the NPV is negative, the project returns less than the 10% required rate, so the firm should reject the project.\nNPV = -$5.26",
+  "rubric": [
+    {"id": "n1", "kind": "required", "weight": 3, "text": "Gives NPV = -$5.26",
+     "check": {"type": "regex", "pattern": "NPV\\s*=\\s*(-|\u2212|\u2013)\\s*\\$?\\s*5\\.26"}},
+    {"id": "n2", "kind": "required", "weight": 2, "text": "Recommends rejecting the project because the NPV is negative"},
+    {"id": "n3", "kind": "bonus", "weight": 1, "text": "Clearly explains the discounting process"},
+    {"id": "p1", "kind": "penalty", "weight": 3, "text": "Sums the undiscounted cash flows (NPV = $200)",
+     "check": {"type": "regex", "pattern": "NPV\\s*=\\s*\\$?\\s*200\\b"}}
+  ],
+  "responses": [
+    {"id": "f1", "source": "model-a", "text": "Discount each $400 back to today at 10%: 400/1.10 = 363.64, 400/1.10^2 = 330.58, 400/1.10^3 = 300.53. Their present value is 994.74, which is less than the $1,000 cost. Because the NPV is negative, the firm should reject the project.\nNPV = -$5.26"},
+    {"id": "f2", "source": "model-b", "text": "PV of inflows = 994.74. Reject the project: NPV is negative.\nNPV = -$5.26"},
+    {"id": "f3", "source": "model-c", "text": "Total inflows are 3 x 400 = 1,200 against a cost of 1,000, so the project makes money. Accept it.\nNPV = $200"},
+    {"id": "f4", "source": "model-d", "text": "To explain the process: we discount the flows. The discounting process gives a value below cost, so reject the project because the NPV is negative.\nNPV = -$5.26"},
+    {"id": "f5", "source": "model-e", "text": "Money received later is worth less today, so divide the year-1 flow by 1.10, the year-2 flow by 1.10^2 and the year-3 flow by 1.10^3, giving 363.64, 330.58 and 300.53. Together they are worth 994.74 today, below the $1,000 cost. Reject the project: a negative NPV means it earns less than 10%.\nNPV = -$5.26"},
+    {"id": "f6", "source": "model-f", "text": "Using the discounting process at 10%, the inflows are worth slightly more than the cost. I recommend we accept the project because the NPV is positive.\nNPV = $5.26"}
+  ],
+  "human_labels": {
+    "f1": {"n1": true,  "n2": true,  "n3": true},
+    "f2": {"n1": true,  "n2": true,  "n3": false},
+    "f3": {"n1": false, "n2": false, "n3": false},
+    "f4": {"n1": true,  "n2": true,  "n3": false},
+    "f5": {"n1": true,  "n2": true,  "n3": true},
+    "f6": {"n1": false, "n2": false, "n3": false}
+  }
+}
